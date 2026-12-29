@@ -1,0 +1,16 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.pyrefly]
+project-includes = ["src", "tests"]
+project-excludes = [".venv", "**/__pycache__", "results"]
+search-path = [
+  ".",
+  "C:/Users/PHAN THANH MAI/AppData/Local/Programs/Python/Python312/Lib/site-packages",
+  "C:/Users/PHAN THANH MAI/AppData/Roaming/Python/Python312/site-packages",
+]
+python-version = "3.12"
+
+[tool.pyrefly.errors]
+unnecessary-type-conversion = false

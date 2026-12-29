@@ -1,0 +1,110 @@
+experiment:
+  name: smoke_test
+  tier: tier1
+  output_dir: results/smoke_test
+  seeds: [0, 1]
+  n_jobs: 4
+  run_ablation_smoke: true
+
+budget:
+  pop_size: 20
+  num_universes: 4
+  universe_size: 5
+  max_generations: 15
+  # Strict Equal-NFE: max_nfe = pop_size * max_generations = 300
+
+algorithms:
+  - name: CGA
+    type: cga
+    params:
+      tournament_k: 3
+      crossover_prob: 0.8
+      mutation_sigma: 0.1
+      elitism: 2
+
+  - name: IslandCGA
+    type: island_cga
+    params:
+      num_islands: 4
+      migration_interval: 5
+      tournament_k: 3
+      crossover_prob: 0.8
+      mutation_sigma: 0.1
+      elitism: 1
+
+  - name: StandardQIGA
+    type: qiga
+    params:
+      delta_theta: 0.031415926535897934 # 0.01 * pi
+      eps_theta: 0.02
+      obs_sigma_start: 0.08
+      obs_sigma_end: 0.002
+
+  - name: GeneralHQGA_ideal
+    type: hqga
+    params:
+      mode: ideal
+      crossover_prob: 0.8
+      mutation_prob: 0.15
+      mutation_sigma: 0.15
+      elitism: 2
+
+  - name: GeneralHQGA_noisy
+    type: hqga
+    max_dim: 10
+    params:
+      mode: noisy
+      shots: 512
+      crossover_prob: 0.8
+      mutation_prob: 0.15
+      mutation_sigma: 0.15
+      elitism: 2
+
+  - name: APIQIGA
+    type: api_qiga
+    params:
+      num_universes: 4
+      eps_theta: 0.02
+      obs_sigma_start: 0.08
+      obs_sigma_end: 0.002
+      delta_theta_max: 0.15707963267948966 # 0.05 * pi
+      delta_theta_min: 0.015707963267948967 # 0.005 * pi
+      gamma: 1.5
+      p_min: 0.1
+      p_max: 0.8
+      eta_min: 0.15
+      eta_max: 0.45
+      tau_max: 15
+      eps_H: 0.25
+      use_dynamic_rotation: true
+      use_adaptive_interference: true
+      use_phase_partner_selection: true
+      use_anti_stagnation_reset: true
+
+problems:
+  - name: sphere_6d
+    type: sphere
+    dim: 6
+    target_error: 2.0
+
+  - name: rastrigin_6d
+    type: rastrigin
+    dim: 6
+    target_error: 35.0
+
+  - name: salomon_6d
+    type: salomon
+    dim: 6
+    target_error: 1.5
+
+  - name: knapsack_10
+    type: knapsack
+    dim: 10
+    instance_seed: 1001
+    target_gap_ratio: 0.10
+
+  - name: tsp_8
+    type: tsp
+    dim: 8
+    instance_seed: 2001
+    target_gap_ratio: 0.25

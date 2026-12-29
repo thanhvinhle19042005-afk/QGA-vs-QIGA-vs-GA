@@ -1,0 +1,359 @@
+{
+  "experiment": "api_qiga_ablation",
+  "tier": "ablation",
+  "timestamp_utc": "2026-12-22T19:36:16.803831+00:00",
+  "elapsed_sec": 645.1796771999798,
+  "total_runs": 900,
+  "resumed_runs": 0,
+  "executed_runs": 900,
+  "system": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.4",
+    "cpu_count": 8,
+    "ram_total_gb": 7.7,
+    "numpy_version": "2.5.5"
+  },
+  "problem_sources": {
+    "knapsack_14": {
+      "source": "analytical",
+      "metadata": {
+        "instance_seed": 1002,
+        "capacity": 386,
+        "total_weight": 773,
+        "exact_max_value": 475.0
+      }
+    },
+    "knapsack_50": {
+      "source": "analytical",
+      "metadata": {
+        "instance_seed": 1050,
+        "capacity": 1243,
+        "total_weight": 2486,
+        "exact_max_value": 1593.0
+      }
+    },
+    "rastrigin_10d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -5.12,
+        "upper": 5.12,
+        "shift_seed": 2150575325,
+        "shift": [
+          1.7377731690858038,
+          -2.7415848130920812,
+          2.2702278899914106,
+          2.9345862027589327,
+          1.657192819554664,
+          -1.2661355069709939,
+          1.7153672481826394,
+          2.2494263650168427,
+          -2.60142744347168,
+          -1.0883684763293566
+        ]
+      }
+    },
+    "rastrigin_30d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -5.12,
+        "upper": 5.12,
+        "shift_seed": 4291948372,
+        "shift": [
+          -2.0224091955925587,
+          2.2551584907030833,
+          1.7102649818526579,
+          2.0277508029766143,
+          -3.0637441917409856,
+          2.3869339877948637,
+          -2.47645223693122,
+          -1.694436757357636,
+          -2.6485610866239533,
+          2.355656967300452,
+          -2.4742758840894394,
+          1.473750405862531,
+          2.496496923182721,
+          -1.316495073021343,
+          -2.445606392341514,
+          1.7481795659148507,
+          1.4168696802770588,
+          1.1283931966986709,
+          -1.5302912893849419,
+          -1.6789451813733078,
+          2.519445551963538,
+          -2.8714358928464065,
+          -2.781254339915214,
+          1.755533020839179,
+          2.961236062623091,
+          2.8592430048610904,
+          -2.4907288589916066,
+          -2.7433147519631786,
+          2.909439656915549,
+          1.120790463315661
+        ]
+      }
+    },
+    "salomon_10d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -100.0,
+        "upper": 100.0,
+        "shift_seed": 3735035413,
+        "shift": [
+          -58.49670523967188,
+          -25.818617401313908,
+          -44.821602361182315,
+          37.02537442168469,
+          28.905940225967722,
+          30.36367691640804,
+          -41.53558604771675,
+          -43.74505108458753,
+          39.68742612312221,
+          -21.30972140821687
+        ]
+      }
+    },
+    "salomon_30d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -100.0,
+        "upper": 100.0,
+        "shift_seed": 2707348892,
+        "shift": [
+          -39.908052258882535,
+          43.57046288941422,
+          35.865078533345866,
+          33.837484230522804,
+          -59.14544851100135,
+          22.927045326201203,
+          57.15279419283289,
+          43.158806385081505,
+          23.223609684433587,
+          -54.404706865829986,
+          -54.79633655458822,
+          -49.5237794251059,
+          -40.07686900505828,
+          51.112028466943485,
+          -48.16602723656486,
+          55.246806293432414,
+          -30.41407233485902,
+          45.63106479989757,
+          -24.169592919896957,
+          -39.93572607920097,
+          -29.707208241798327,
+          42.935518211703084,
+          -29.381863144418126,
+          51.399117581513536,
+          38.17848616780681,
+          38.024351921417136,
+          51.1934825000785,
+          55.15664143503769,
+          50.38766880457008,
+          -36.523683907849616
+        ]
+      }
+    }
+  },
+  "config": {
+    "experiment": {
+      "name": "api_qiga_ablation",
+      "tier": "ablation",
+      "output_dir": "results/ablation",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "n_jobs": 4
+    },
+    "budget": {
+      "pop_size": 40,
+      "num_universes": 4,
+      "universe_size": 10,
+      "max_generations": 150
+    },
+    "algorithms": [
+      {
+        "name": "API-QIGA (Full)",
+        "type": "api_qiga",
+        "params": {
+          "num_universes": 4,
+          "eps_theta": 0.02,
+          "obs_sigma_start": 0.08,
+          "obs_sigma_end": 0.002,
+          "delta_theta_max": 0.15707963267948966,
+          "delta_theta_min": 0.015707963267948967,
+          "gamma": 1.5,
+          "p_min": 0.1,
+          "p_max": 0.8,
+          "eta_min": 0.15,
+          "eta_max": 0.45,
+          "tau_max": 15,
+          "eps_H": 0.25,
+          "use_dynamic_rotation": true,
+          "use_adaptive_interference": true,
+          "use_phase_partner_selection": true,
+          "use_anti_stagnation_reset": true
+        }
+      },
+      {
+        "name": "w/o Adaptive Interference",
+        "type": "api_qiga",
+        "params": {
+          "num_universes": 4,
+          "eps_theta": 0.02,
+          "obs_sigma_start": 0.08,
+          "obs_sigma_end": 0.002,
+          "delta_theta_max": 0.15707963267948966,
+          "delta_theta_min": 0.015707963267948967,
+          "gamma": 1.5,
+          "p_min": 0.1,
+          "p_max": 0.8,
+          "eta_min": 0.15,
+          "eta_max": 0.45,
+          "tau_max": 15,
+          "eps_H": 0.25,
+          "use_dynamic_rotation": true,
+          "use_adaptive_interference": false,
+          "use_phase_partner_selection": true,
+          "use_anti_stagnation_reset": true
+        }
+      },
+      {
+        "name": "w/o Phase-Distance Partner",
+        "type": "api_qiga",
+        "params": {
+          "num_universes": 4,
+          "eps_theta": 0.02,
+          "obs_sigma_start": 0.08,
+          "obs_sigma_end": 0.002,
+          "delta_theta_max": 0.15707963267948966,
+          "delta_theta_min": 0.015707963267948967,
+          "gamma": 1.5,
+          "p_min": 0.1,
+          "p_max": 0.8,
+          "eta_min": 0.15,
+          "eta_max": 0.45,
+          "tau_max": 15,
+          "eps_H": 0.25,
+          "use_dynamic_rotation": true,
+          "use_adaptive_interference": true,
+          "use_phase_partner_selection": false,
+          "use_anti_stagnation_reset": true
+        }
+      },
+      {
+        "name": "w/o Dynamic Rotation",
+        "type": "api_qiga",
+        "params": {
+          "num_universes": 4,
+          "eps_theta": 0.02,
+          "obs_sigma_start": 0.08,
+          "obs_sigma_end": 0.002,
+          "delta_theta_max": 0.15707963267948966,
+          "delta_theta_min": 0.015707963267948967,
+          "gamma": 1.5,
+          "p_min": 0.1,
+          "p_max": 0.8,
+          "eta_min": 0.15,
+          "eta_max": 0.45,
+          "tau_max": 15,
+          "eps_H": 0.25,
+          "use_dynamic_rotation": false,
+          "use_adaptive_interference": true,
+          "use_phase_partner_selection": true,
+          "use_anti_stagnation_reset": true
+        }
+      },
+      {
+        "name": "w/o Anti-Stagnation Reset",
+        "type": "api_qiga",
+        "params": {
+          "num_universes": 4,
+          "eps_theta": 0.02,
+          "obs_sigma_start": 0.08,
+          "obs_sigma_end": 0.002,
+          "delta_theta_max": 0.15707963267948966,
+          "delta_theta_min": 0.015707963267948967,
+          "gamma": 1.5,
+          "p_min": 0.1,
+          "p_max": 0.8,
+          "eta_min": 0.15,
+          "eta_max": 0.45,
+          "tau_max": 15,
+          "eps_H": 0.25,
+          "use_dynamic_rotation": true,
+          "use_adaptive_interference": true,
+          "use_phase_partner_selection": true,
+          "use_anti_stagnation_reset": false
+        }
+      }
+    ],
+    "problems": [
+      {
+        "name": "rastrigin_10d",
+        "type": "rastrigin",
+        "dim": 10,
+        "target_error": 25.0
+      },
+      {
+        "name": "rastrigin_30d",
+        "type": "rastrigin",
+        "dim": 30,
+        "target_error": 100.0
+      },
+      {
+        "name": "salomon_10d",
+        "type": "salomon",
+        "dim": 10,
+        "target_error": 0.8
+      },
+      {
+        "name": "salomon_30d",
+        "type": "salomon",
+        "dim": 30,
+        "target_error": 2.0
+      },
+      {
+        "name": "knapsack_14",
+        "type": "knapsack",
+        "dim": 14,
+        "instance_seed": 1002,
+        "target_gap_ratio": 0.05
+      },
+      {
+        "name": "knapsack_50",
+        "type": "knapsack",
+        "dim": 50,
+        "instance_seed": 1050,
+        "target_gap_ratio": 0.05
+      }
+    ]
+  }
+}

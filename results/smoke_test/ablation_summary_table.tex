@@ -1,0 +1,30 @@
+\begin{table*}[htbp]
+\centering
+\small
+\caption{Benchmark Summary (ablation)}
+\label{tab:ablation_benchmark_summary}
+\begin{tabular}{llcccccc}
+\toprule
+Problem & Algorithm & Mean $\pm$ Std & Median (IQR) & Best & Mean NFE & Time (s) & RAM (MB) \\
+\midrule
+knapsack\_10 & API-QIGA (Full) & \textbf{-330.500 $\pm$ 2.121} & -330.500 (1.500) & -332.000 & 3.0 & 0.058 & 0.02 \\
+ & w/o Adaptive Interference & \textbf{-330.500 $\pm$ 2.121} $^{=}$ & -330.500 (1.500) & -332.000 & 3.0 & 0.057 & 0.02 \\
+ & w/o Anti-Stagnation Reset & \textbf{-330.500 $\pm$ 2.121} $^{=}$ & -330.500 (1.500) & -332.000 & 3.0 & 0.068 & 0.02 \\
+ & w/o Dynamic Rotation & -329.000 $\pm$ 0.00 $^{=}$ & -329.000 (0.00) & -329.000 & 3.0 & 0.064 & 0.02 \\
+ & w/o Phase-Distance Partner & \textbf{-330.500 $\pm$ 2.121} $^{=}$ & -330.500 (1.500) & -332.000 & 3.0 & 0.045 & 0.02 \\
+\midrule
+rastrigin\_6d & API-QIGA (Full) & \textbf{19.725 $\pm$ 7.664} & 19.725 (5.420) & 14.306 & 112.5 & 0.064 & 0.03 \\
+ & w/o Adaptive Interference & 24.286 $\pm$ 0.440 $^{=}$ & 24.286 (0.311) & 23.975 & 131.5 & 0.062 & 0.02 \\
+ & w/o Anti-Stagnation Reset & \textbf{19.725 $\pm$ 7.664} $^{=}$ & 19.725 (5.420) & 14.306 & 112.5 & 0.045 & 0.02 \\
+ & w/o Dynamic Rotation & 27.582 $\pm$ 2.570 $^{=}$ & 27.582 (1.817) & 25.765 & 120.5 & 0.057 & 0.02 \\
+ & w/o Phase-Distance Partner & 22.444 $\pm$ 1.941 $^{=}$ & 22.444 (1.373) & 21.071 & 159.5 & 0.050 & 0.02 \\
+\midrule
+salomon\_6d & API-QIGA (Full) & 1.630 $\pm$ 0.242 & 1.630 (0.171) & 1.459 & 297.0 & 0.053 & 0.01 \\
+ & w/o Adaptive Interference & 1.737 $\pm$ 0.942 $^{=}$ & 1.737 (0.666) & 1.071 & 232.0 & 0.061 & 0.01 \\
+ & w/o Anti-Stagnation Reset & 1.630 $\pm$ 0.242 $^{=}$ & 1.630 (0.171) & 1.459 & 297.0 & 0.048 & 0.01 \\
+ & w/o Dynamic Rotation & 4.739 $\pm$ 2.182 $^{=}$ & 4.739 (1.543) & 3.196 & -- & 0.071 & 0.01 \\
+ & w/o Phase-Distance Partner & \textbf{1.330 $\pm$ 0.441} $^{=}$ & 1.330 (0.312) & 1.018 & 188.0 & 0.057 & 0.01 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}\\\footnotesize{Wilcoxon rank-sum ($\alpha=0.05$, API-QIGA (Full) $+/=/-$): vs. w/o Adaptive Interference: 0/3/0; vs. w/o Anti-Stagnation Reset: 0/3/0; vs. w/o Dynamic Rotation: 0/3/0; vs. w/o Phase-Distance Partner: 0/3/0.}
+\end{table*}

@@ -1,0 +1,215 @@
+{
+  "experiment": "ablation_smoke",
+  "tier": "ablation",
+  "timestamp_utc": "2026-12-19T08:20:29.700610+00:00",
+  "elapsed_sec": 1.933722999994643,
+  "total_runs": 30,
+  "resumed_runs": 0,
+  "executed_runs": 30,
+  "system": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.4",
+    "cpu_count": 8,
+    "ram_total_gb": 7.7,
+    "numpy_version": "2.5.5"
+  },
+  "problem_sources": {
+    "knapsack_10": {
+      "source": "analytical",
+      "metadata": {
+        "instance_seed": 1001,
+        "capacity": 272,
+        "total_weight": 544,
+        "exact_max_value": 332.0
+      }
+    },
+    "rastrigin_6d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -5.12,
+        "upper": 5.12,
+        "shift_seed": 716964894,
+        "shift": [
+          2.7714520870566335,
+          -2.31361802321468,
+          1.4823088269989424,
+          -1.5518662758114905,
+          2.162576893779123,
+          -2.3984353234027784
+        ]
+      }
+    },
+    "salomon_6d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -100.0,
+        "upper": 100.0,
+        "shift_seed": 1064977967,
+        "shift": [
+          -35.18162199010291,
+          -28.84439707573989,
+          -40.86545869871908,
+          -30.834323970468112,
+          -31.768807172634563,
+          -25.504403624678943
+        ]
+      }
+    }
+  },
+  "config": {
+    "experiment": {
+      "name": "ablation_smoke",
+      "tier": "ablation",
+      "output_dir": "results/smoke_test/ablation",
+      "seeds": [
+        0,
+        1
+      ],
+      "n_jobs": 1
+    },
+    "budget": {
+      "pop_size": 20,
+      "num_universes": 4,
+      "universe_size": 5,
+      "max_generations": 15
+    },
+    "algorithms": [
+      {
+        "name": "API-QIGA (Full)",
+        "type": "api_qiga",
+        "params": {
+          "num_universes": 4,
+          "eps_theta": 0.02,
+          "obs_sigma_start": 0.08,
+          "obs_sigma_end": 0.002,
+          "delta_theta_max": 0.15707963267948966,
+          "delta_theta_min": 0.015707963267948967,
+          "gamma": 1.5,
+          "p_min": 0.1,
+          "p_max": 0.8,
+          "eta_min": 0.15,
+          "eta_max": 0.45,
+          "tau_max": 15,
+          "eps_H": 0.25,
+          "use_dynamic_rotation": true,
+          "use_adaptive_interference": true,
+          "use_phase_partner_selection": true,
+          "use_anti_stagnation_reset": true
+        }
+      },
+      {
+        "name": "w/o Adaptive Interference",
+        "type": "api_qiga",
+        "params": {
+          "num_universes": 4,
+          "eps_theta": 0.02,
+          "obs_sigma_start": 0.08,
+          "obs_sigma_end": 0.002,
+          "delta_theta_max": 0.15707963267948966,
+          "delta_theta_min": 0.015707963267948967,
+          "gamma": 1.5,
+          "p_min": 0.1,
+          "p_max": 0.8,
+          "eta_min": 0.15,
+          "eta_max": 0.45,
+          "tau_max": 15,
+          "eps_H": 0.25,
+          "use_dynamic_rotation": true,
+          "use_adaptive_interference": false,
+          "use_phase_partner_selection": true,
+          "use_anti_stagnation_reset": true
+        }
+      },
+      {
+        "name": "w/o Phase-Distance Partner",
+        "type": "api_qiga",
+        "params": {
+          "num_universes": 4,
+          "eps_theta": 0.02,
+          "obs_sigma_start": 0.08,
+          "obs_sigma_end": 0.002,
+          "delta_theta_max": 0.15707963267948966,
+          "delta_theta_min": 0.015707963267948967,
+          "gamma": 1.5,
+          "p_min": 0.1,
+          "p_max": 0.8,
+          "eta_min": 0.15,
+          "eta_max": 0.45,
+          "tau_max": 15,
+          "eps_H": 0.25,
+          "use_dynamic_rotation": true,
+          "use_adaptive_interference": true,
+          "use_phase_partner_selection": false,
+          "use_anti_stagnation_reset": true
+        }
+      },
+      {
+        "name": "w/o Dynamic Rotation",
+        "type": "api_qiga",
+        "params": {
+          "num_universes": 4,
+          "eps_theta": 0.02,
+          "obs_sigma_start": 0.08,
+          "obs_sigma_end": 0.002,
+          "delta_theta_max": 0.15707963267948966,
+          "delta_theta_min": 0.015707963267948967,
+          "gamma": 1.5,
+          "p_min": 0.1,
+          "p_max": 0.8,
+          "eta_min": 0.15,
+          "eta_max": 0.45,
+          "tau_max": 15,
+          "eps_H": 0.25,
+          "use_dynamic_rotation": false,
+          "use_adaptive_interference": true,
+          "use_phase_partner_selection": true,
+          "use_anti_stagnation_reset": true
+        }
+      },
+      {
+        "name": "w/o Anti-Stagnation Reset",
+        "type": "api_qiga",
+        "params": {
+          "num_universes": 4,
+          "eps_theta": 0.02,
+          "obs_sigma_start": 0.08,
+          "obs_sigma_end": 0.002,
+          "delta_theta_max": 0.15707963267948966,
+          "delta_theta_min": 0.015707963267948967,
+          "gamma": 1.5,
+          "p_min": 0.1,
+          "p_max": 0.8,
+          "eta_min": 0.15,
+          "eta_max": 0.45,
+          "tau_max": 15,
+          "eps_H": 0.25,
+          "use_dynamic_rotation": true,
+          "use_adaptive_interference": true,
+          "use_phase_partner_selection": true,
+          "use_anti_stagnation_reset": false
+        }
+      }
+    ],
+    "problems": [
+      {
+        "name": "rastrigin_6d",
+        "type": "rastrigin",
+        "dim": 6,
+        "target_error": 35.0
+      },
+      {
+        "name": "salomon_6d",
+        "type": "salomon",
+        "dim": 6,
+        "target_error": 1.5
+      },
+      {
+        "name": "knapsack_10",
+        "type": "knapsack",
+        "dim": 10,
+        "instance_seed": 1001,
+        "target_gap_ratio": 0.1
+      }
+    ]
+  }
+}

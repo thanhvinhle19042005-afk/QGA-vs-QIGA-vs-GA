@@ -1,0 +1,81 @@
+experiment:
+  name: tier2_scaling
+  tier: tier2
+  output_dir: results/tier2_scaling
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  n_jobs: 4
+
+budget:
+  pop_size: 60
+  num_universes: 6
+  universe_size: 10
+  max_generations: 300
+  # Strict Equal-NFE: max_nfe = pop_size * max_generations = 18000
+
+algorithms:
+  - name: CGA
+    type: cga
+    params:
+      tournament_k: 3
+      crossover_prob: 0.8
+      mutation_sigma: 0.1
+      elitism: 2
+
+  - name: IslandCGA
+    type: island_cga
+    params:
+      num_islands: 6
+      migration_interval: 5
+      tournament_k: 3
+      crossover_prob: 0.8
+      mutation_sigma: 0.1
+      elitism: 1
+
+  - name: StandardQIGA
+    type: qiga
+    params:
+      delta_theta: 0.031415926535897934 # 0.01 * pi
+      eps_theta: 0.02
+      obs_sigma_start: 0.08
+      obs_sigma_end: 0.002
+
+  - name: APIQIGA
+    type: api_qiga
+    params:
+      num_universes: 6
+      eps_theta: 0.02
+      obs_sigma_start: 0.08
+      obs_sigma_end: 0.002
+      delta_theta_max: 0.15707963267948966 # 0.05 * pi
+      delta_theta_min: 0.015707963267948967 # 0.005 * pi
+      gamma: 1.5
+      p_min: 0.1
+      p_max: 0.8
+      eta_min: 0.15
+      eta_max: 0.45
+      tau_max: 15
+      eps_H: 0.25
+      use_dynamic_rotation: true
+      use_adaptive_interference: true
+      use_phase_partner_selection: true
+      use_anti_stagnation_reset: true
+
+problems:
+  # Continuous: d in {30, 50}
+  - {name: sphere_30d, type: sphere, dim: 30, target_error: 1.0}
+  - {name: sphere_50d, type: sphere, dim: 50, target_error: 5.0}
+
+  - {name: rastrigin_30d, type: rastrigin, dim: 30, target_error: 100.0}
+  - {name: rastrigin_50d, type: rastrigin, dim: 50, target_error: 220.0}
+
+  - {name: salomon_30d, type: salomon, dim: 30, target_error: 2.0}
+  - {name: salomon_50d, type: salomon, dim: 50, target_error: 3.5}
+
+  # Combinatorial: 0-1 Knapsack n in {50, 100}
+  - {name: knapsack_50, type: knapsack, dim: 50, instance_seed: 1050, target_gap_ratio: 0.05}
+  - {name: knapsack_100, type: knapsack, dim: 100, instance_seed: 1100, target_gap_ratio: 0.05}
+
+  # Combinatorial: TSPLIB n in {51, 52, 70}
+  - {name: tsp_eil51, type: tsp, tsplib_name: eil51, dim: 51, use_2opt_budget: 0, target_gap_ratio: 0.50}
+  - {name: tsp_berlin52, type: tsp, tsplib_name: berlin52, dim: 52, use_2opt_budget: 0, target_gap_ratio: 0.50}
+  - {name: tsp_st70, type: tsp, tsplib_name: st70, dim: 70, use_2opt_budget: 0, target_gap_ratio: 0.50}

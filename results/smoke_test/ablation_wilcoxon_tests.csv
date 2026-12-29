@@ -1,0 +1,13 @@
+problem,dim,reference,baseline,statistic,p_value,alpha,result
+knapsack_10,10,API-QIGA (Full),w/o Adaptive Interference,0.0,1.0,0.05,=
+knapsack_10,10,API-QIGA (Full),w/o Anti-Stagnation Reset,0.0,1.0,0.05,=
+knapsack_10,10,API-QIGA (Full),w/o Dynamic Rotation,-0.7745966692414834,0.4385780260809998,0.05,=
+knapsack_10,10,API-QIGA (Full),w/o Phase-Distance Partner,0.0,1.0,0.05,=
+rastrigin_6d,6,API-QIGA (Full),w/o Adaptive Interference,0.0,1.0,0.05,=
+rastrigin_6d,6,API-QIGA (Full),w/o Anti-Stagnation Reset,0.0,1.0,0.05,=
+rastrigin_6d,6,API-QIGA (Full),w/o Dynamic Rotation,-1.5491933384829668,0.12133525035848211,0.05,=
+rastrigin_6d,6,API-QIGA (Full),w/o Phase-Distance Partner,0.0,1.0,0.05,=
+salomon_6d,6,API-QIGA (Full),w/o Adaptive Interference,0.0,1.0,0.05,=
+salomon_6d,6,API-QIGA (Full),w/o Anti-Stagnation Reset,0.0,1.0,0.05,=
+salomon_6d,6,API-QIGA (Full),w/o Dynamic Rotation,-1.5491933384829668,0.12133525035848211,0.05,=
+salomon_6d,6,API-QIGA (Full),w/o Phase-Distance Partner,0.7745966692414834,0.4385780260809998,0.05,=

@@ -1,0 +1,465 @@
+{
+  "experiment": "tier1_nisq",
+  "tier": "tier1",
+  "timestamp_utc": "2026-12-24T02:06:20.200013+00:00",
+  "elapsed_sec": 31163.656099500004,
+  "total_runs": 2370,
+  "resumed_runs": 1328,
+  "executed_runs": 1042,
+  "system": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.4",
+    "cpu_count": 8,
+    "ram_total_gb": 7.7,
+    "numpy_version": "2.5.5"
+  },
+  "problem_sources": {
+    "knapsack_10": {
+      "source": "analytical",
+      "metadata": {
+        "instance_seed": 1001,
+        "capacity": 272,
+        "total_weight": 544,
+        "exact_max_value": 332.0
+      }
+    },
+    "knapsack_14": {
+      "source": "analytical",
+      "metadata": {
+        "instance_seed": 1002,
+        "capacity": 386,
+        "total_weight": 773,
+        "exact_max_value": 475.0
+      }
+    },
+    "rastrigin_10d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -5.12,
+        "upper": 5.12,
+        "shift_seed": 2150575325,
+        "shift": [
+          1.7377731690858038,
+          -2.7415848130920812,
+          2.2702278899914106,
+          2.9345862027589327,
+          1.657192819554664,
+          -1.2661355069709939,
+          1.7153672481826394,
+          2.2494263650168427,
+          -2.60142744347168,
+          -1.0883684763293566
+        ]
+      }
+    },
+    "rastrigin_14d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -5.12,
+        "upper": 5.12,
+        "shift_seed": 1925336580,
+        "shift": [
+          1.0889877724022563,
+          1.708384609105698,
+          -2.316563080452262,
+          2.554725626962628,
+          2.8909528416265076,
+          -2.4649460752521306,
+          -1.49328214623009,
+          -2.310200319109989,
+          1.4286107713921359,
+          -1.5168442539124964,
+          -2.113875426132428,
+          -1.7855125366320532,
+          -1.3687102258683894,
+          -1.7731998673521359
+        ]
+      }
+    },
+    "rastrigin_6d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -5.12,
+        "upper": 5.12,
+        "shift_seed": 716964894,
+        "shift": [
+          2.7714520870566335,
+          -2.31361802321468,
+          1.4823088269989424,
+          -1.5518662758114905,
+          2.162576893779123,
+          -2.3984353234027784
+        ]
+      }
+    },
+    "salomon_10d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -100.0,
+        "upper": 100.0,
+        "shift_seed": 3735035413,
+        "shift": [
+          -58.49670523967188,
+          -25.818617401313908,
+          -44.821602361182315,
+          37.02537442168469,
+          28.905940225967722,
+          30.36367691640804,
+          -41.53558604771675,
+          -43.74505108458753,
+          39.68742612312221,
+          -21.30972140821687
+        ]
+      }
+    },
+    "salomon_14d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -100.0,
+        "upper": 100.0,
+        "shift_seed": 743275724,
+        "shift": [
+          29.45772457934578,
+          46.37970373253918,
+          -56.196490980523905,
+          26.159397298340693,
+          -21.020725693493798,
+          32.556845180560614,
+          24.695775285190994,
+          56.27129831866012,
+          -54.314560659712356,
+          25.617518795068595,
+          -54.5159020676964,
+          -59.012575202381996,
+          34.016140698153364,
+          -57.75918948009619
+        ]
+      }
+    },
+    "salomon_6d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -100.0,
+        "upper": 100.0,
+        "shift_seed": 1064977967,
+        "shift": [
+          -35.18162199010291,
+          -28.84439707573989,
+          -40.86545869871908,
+          -30.834323970468112,
+          -31.768807172634563,
+          -25.504403624678943
+        ]
+      }
+    },
+    "sphere_10d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -5.12,
+        "upper": 5.12,
+        "shift_seed": 1898047525,
+        "shift": [
+          2.1815972873263707,
+          -2.131344591110098,
+          -1.580316804933545,
+          -2.341964623264185,
+          -3.0324756625441367,
+          1.3776730462436326,
+          -2.1242060868550343,
+          -1.0977217632940002,
+          2.676982809567429,
+          1.5378848243442778
+        ]
+      }
+    },
+    "sphere_14d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -5.12,
+        "upper": 5.12,
+        "shift_seed": 2211220220,
+        "shift": [
+          1.5585751092812012,
+          2.664519195799202,
+          -3.0396424961246598,
+          2.608250469031109,
+          -1.863520702802138,
+          -2.642290304985497,
+          2.7790675125379503,
+          1.3676289699836501,
+          2.48401553794805,
+          -1.082636991857168,
+          2.122243177788078,
+          1.7244599848103133,
+          1.4391300725500806,
+          2.298898556356943
+        ]
+      }
+    },
+    "sphere_6d": {
+      "source": "analytical",
+      "metadata": {
+        "lower": -5.12,
+        "upper": 5.12,
+        "shift_seed": 1824392565,
+        "shift": [
+          2.0406911814138944,
+          2.7933256770070853,
+          -3.0605445048668205,
+          2.581243435791393,
+          1.201541902944738,
+          -2.5595201208417384
+        ]
+      }
+    },
+    "tsp_10": {
+      "source": "synthetic_euclidean",
+      "metadata": {
+        "source": "synthetic_euclidean",
+        "instance_seed": 2002,
+        "tsplib_nint": false,
+        "use_2opt_budget": 0,
+        "optimum_method": "held_karp_exact_dp"
+      }
+    },
+    "tsp_12": {
+      "source": "synthetic_euclidean",
+      "metadata": {
+        "source": "synthetic_euclidean",
+        "instance_seed": 2003,
+        "tsplib_nint": false,
+        "use_2opt_budget": 0,
+        "optimum_method": "held_karp_exact_dp"
+      }
+    },
+    "tsp_8": {
+      "source": "synthetic_euclidean",
+      "metadata": {
+        "source": "synthetic_euclidean",
+        "instance_seed": 2001,
+        "tsplib_nint": false,
+        "use_2opt_budget": 0,
+        "optimum_method": "held_karp_exact_dp"
+      }
+    }
+  },
+  "config": {
+    "experiment": {
+      "name": "tier1_nisq",
+      "tier": "tier1",
+      "output_dir": "results/tier1_nisq",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "n_jobs": 4
+    },
+    "budget": {
+      "pop_size": 20,
+      "num_universes": 4,
+      "universe_size": 5,
+      "max_generations": 100
+    },
+    "algorithms": [
+      {
+        "name": "CGA",
+        "type": "cga",
+        "params": {
+          "tournament_k": 3,
+          "crossover_prob": 0.8,
+          "mutation_sigma": 0.1,
+          "elitism": 2
+        }
+      },
+      {
+        "name": "IslandCGA",
+        "type": "island_cga",
+        "params": {
+          "num_islands": 4,
+          "migration_interval": 5,
+          "tournament_k": 3,
+          "crossover_prob": 0.8,
+          "mutation_sigma": 0.1,
+          "elitism": 1
+        }
+      },
+      {
+        "name": "StandardQIGA",
+        "type": "qiga",
+        "params": {
+          "delta_theta": 0.031415926535897934,
+          "eps_theta": 0.02,
+          "obs_sigma_start": 0.08,
+          "obs_sigma_end": 0.002
+        }
+      },
+      {
+        "name": "GeneralHQGA_ideal",
+        "type": "hqga",
+        "max_dim": 14,
+        "params": {
+          "mode": "ideal",
+          "crossover_prob": 0.8,
+          "mutation_prob": 0.15,
+          "mutation_sigma": 0.15,
+          "elitism": 2
+        }
+      },
+      {
+        "name": "GeneralHQGA_noisy",
+        "type": "hqga",
+        "max_dim": 10,
+        "params": {
+          "mode": "noisy",
+          "shots": 512,
+          "crossover_prob": 0.8,
+          "mutation_prob": 0.15,
+          "mutation_sigma": 0.15,
+          "elitism": 2
+        }
+      },
+      {
+        "name": "APIQIGA",
+        "type": "api_qiga",
+        "params": {
+          "num_universes": 4,
+          "eps_theta": 0.02,
+          "obs_sigma_start": 0.08,
+          "obs_sigma_end": 0.002,
+          "delta_theta_max": 0.15707963267948966,
+          "delta_theta_min": 0.015707963267948967,
+          "gamma": 1.5,
+          "p_min": 0.1,
+          "p_max": 0.8,
+          "eta_min": 0.15,
+          "eta_max": 0.45,
+          "tau_max": 15,
+          "eps_H": 0.25,
+          "use_dynamic_rotation": true,
+          "use_adaptive_interference": true,
+          "use_phase_partner_selection": true,
+          "use_anti_stagnation_reset": true
+        }
+      }
+    ],
+    "problems": [
+      {
+        "name": "sphere_6d",
+        "type": "sphere",
+        "dim": 6,
+        "target_error": 0.1
+      },
+      {
+        "name": "sphere_10d",
+        "type": "sphere",
+        "dim": 10,
+        "target_error": 0.5
+      },
+      {
+        "name": "sphere_14d",
+        "type": "sphere",
+        "dim": 14,
+        "target_error": 1.0
+      },
+      {
+        "name": "rastrigin_6d",
+        "type": "rastrigin",
+        "dim": 6,
+        "target_error": 10.0
+      },
+      {
+        "name": "rastrigin_10d",
+        "type": "rastrigin",
+        "dim": 10,
+        "target_error": 25.0
+      },
+      {
+        "name": "rastrigin_14d",
+        "type": "rastrigin",
+        "dim": 14,
+        "target_error": 45.0
+      },
+      {
+        "name": "salomon_6d",
+        "type": "salomon",
+        "dim": 6,
+        "target_error": 0.5
+      },
+      {
+        "name": "salomon_10d",
+        "type": "salomon",
+        "dim": 10,
+        "target_error": 0.8
+      },
+      {
+        "name": "salomon_14d",
+        "type": "salomon",
+        "dim": 14,
+        "target_error": 1.2
+      },
+      {
+        "name": "knapsack_10",
+        "type": "knapsack",
+        "dim": 10,
+        "instance_seed": 1001,
+        "target_gap_ratio": 0.05
+      },
+      {
+        "name": "knapsack_14",
+        "type": "knapsack",
+        "dim": 14,
+        "instance_seed": 1002,
+        "target_gap_ratio": 0.05
+      },
+      {
+        "name": "tsp_8",
+        "type": "tsp",
+        "dim": 8,
+        "instance_seed": 2001,
+        "target_gap_ratio": 0.1
+      },
+      {
+        "name": "tsp_10",
+        "type": "tsp",
+        "dim": 10,
+        "instance_seed": 2002,
+        "target_gap_ratio": 0.1
+      },
+      {
+        "name": "tsp_12",
+        "type": "tsp",
+        "dim": 12,
+        "instance_seed": 2003,
+        "target_gap_ratio": 0.15
+      }
+    ]
+  }
+}
